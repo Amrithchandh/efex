@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #0a0d0b;
+  --bg-emerald: #0f1b15;
+  --bg-card: #121815;
+  --cream: #f2eadb;
+  --cream-soft: #d9ceb8;
+  --gold: #d4af6a;
+  --gold-bright: #ebd096;
+  --crimson: #6e2228;
+  --border-subtle: rgba(212, 175, 106, 0.22);
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--cream);
+  font-family: var(--font-sans);
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b09;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 106, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 106, 0.65);
+}
+
+/* Art Deco ornamental corner framing with subtle specular sheen */
+.deco-border {
+  position: relative;
+  border: 1px solid rgba(212, 175, 106, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(246, 224, 176, 0.14),
+    0 14px 36px rgba(0, 0, 0, 0.42);
+}
+
+.deco-border::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid rgba(212, 175, 106, 0.12);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f8e5b8 0%, #dfb86c 48%, #c39746 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-chandelier-glow {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 25%, rgba(212, 175, 106, 0.18) 0%, rgba(16, 36, 27, 0.25) 45%, rgba(8, 12, 10, 0.92) 100%);
+}
+
+/* Subtle modal entrance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+}
+
+.animate-scroll-cue {
+  animation: subtlePulse 2.2s ease-in-out infinite;
+}
