@@ -47,12 +47,16 @@ export function MinimalFooter({ onNavigate, onOpenQuickRegister }) {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-[#d4af6a]/12 flex items-center justify-between text-[11px] text-[#d9ceb8]/55">
-          <span>© {FEST_INFO.name}</span>
+        <div className="pt-6 border-t border-[#d4af6a]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-[#d9ceb8]/65">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4">
+            <span>© 2027 Department of Mathematical Sciences, St. Joseph’s College (Autonomous), Devagiri.</span>
+            <span className="hidden sm:inline text-[#d4af6a]/35">|</span>
+            <span>Website by Amrid chandh R D and sana P</span>
+          </div>
           <button
             type="button"
             onClick={() => onNavigate('experience')}
-            className="inline-flex items-center gap-1.5 text-[#d9ceb8]/80 hover:text-[#ebd096] transition-colors"
+            className="shrink-0 inline-flex items-center gap-1.5 text-[#d9ceb8]/80 hover:text-[#ebd096] transition-colors self-start sm:self-auto"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5" />
