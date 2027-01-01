@@ -3,26 +3,26 @@ import { FEST_INFO } from '../data/efexData';
 
 export function MinimalFooter({ onNavigate, onOpenQuickRegister }) {
   return (
-    <footer className="bg-[#080b09] border-t border-[#d4af6a]/18 px-5 sm:px-10 lg:px-16 py-12">
+    <footer className="bg-[#080a09] border-t border-[#d4af6a]/20 px-5 sm:px-10 lg:px-16 py-12">
       <div className="max-w-7xl mx-auto flex flex-col gap-8">
         <div className="flex flex-col md:flex-row md:items-start justify-between gap-6">
-          <div className="max-w-md">
-            <p className="font-display text-2xl font-bold tracking-[0.12em] text-[#ebd096]">
-              {FEST_INFO.name}
-            </p>
-            <p className="mt-2.5 text-xs leading-relaxed text-[#d9ceb8]/65">
-              {FEST_INFO.pendingNote}
-            </p>
+          <div className="max-w-md flex items-center gap-4">
+            <img
+              src="/logo-efex.png"
+              alt="EFEX 2027 logo"
+              className="w-12 h-auto shrink-0 drop-shadow-[0_0_16px_rgba(212,175,106,0.3)]"
+            />
+            <div>
+              <p className="font-display text-2xl font-bold tracking-[0.12em] text-[#ebd096]">
+                {FEST_INFO.name}
+              </p>
+              <p className="mt-1 text-xs leading-relaxed text-[#d9ceb8]/70">
+                {FEST_INFO.department}, {FEST_INFO.institution}
+              </p>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs uppercase tracking-[0.18em] text-[#d9ceb8]/80">
-            <button
-              type="button"
-              onClick={() => onNavigate('experience')}
-              className="hover:text-[#ebd096] transition-colors"
-            >
-              Experience
-            </button>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 text-xs uppercase tracking-[0.16em] text-[#d9ceb8]/80">
             <button
               type="button"
               onClick={() => onNavigate('events')}
@@ -39,6 +39,20 @@ export function MinimalFooter({ onNavigate, onOpenQuickRegister }) {
             </button>
             <button
               type="button"
+              onClick={() => onNavigate('previous-editions')}
+              className="hover:text-[#ebd096] transition-colors"
+            >
+              Previous Editions
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('team')}
+              className="hover:text-[#ebd096] transition-colors"
+            >
+              Know the Team
+            </button>
+            <button
+              type="button"
               onClick={onOpenQuickRegister}
               className="text-[#ebd096] hover:text-[#f5eedf] transition-colors"
             >
@@ -49,9 +63,9 @@ export function MinimalFooter({ onNavigate, onOpenQuickRegister }) {
 
         <div className="pt-6 border-t border-[#d4af6a]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-[#d9ceb8]/65">
           <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-4">
-            <span>© 2027 Department of Mathematical Sciences, St. Joseph’s College (Autonomous), Devagiri.</span>
+            <span>{FEST_INFO.copyright}</span>
             <span className="hidden sm:inline text-[#d4af6a]/35">|</span>
-            <span>Website by Amrid chandh R D and sana P</span>
+            <span>{FEST_INFO.credits}</span>
           </div>
           <button
             type="button"

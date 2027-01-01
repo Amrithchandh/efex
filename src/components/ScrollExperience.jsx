@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, FastForward } from 'lucide-react';
 import {
   FEST_INFO,
   FRAME_SEQUENCES,
@@ -86,7 +86,7 @@ const PROP_TRACKS = [
     ],
   },
   {
-    eventId: 'escape-room',
+    eventId: 'ace-of-fate',
     minFrame: 42,
     maxFrame: 136,
     keys: [
@@ -114,7 +114,7 @@ const PROP_TRACKS = [
     ],
   },
   {
-    eventId: 'crorepathy',
+    eventId: 'mini-militia',
     minFrame: 134,
     maxFrame: 192,
     keys: [
@@ -123,6 +123,18 @@ const PROP_TRACKS = [
       [167, 0.32, 0.58, 0.13, 0.165],
       [185, 0.275, 0.61, 0.17, 0.225],
       [192, 0.25, 0.62, 0.185, 0.245],
+    ],
+  },
+  {
+    eventId: 'mathematics-presentation',
+    minFrame: 134,
+    maxFrame: 192,
+    keys: [
+      [134, 0.64, 0.555, 0.08, 0.125],
+      [151, 0.665, 0.555, 0.105, 0.165],
+      [167, 0.705, 0.57, 0.14, 0.205],
+      [185, 0.76, 0.59, 0.185, 0.265],
+      [192, 0.785, 0.6, 0.2, 0.285],
     ],
   },
 ];
@@ -157,7 +169,7 @@ const SEAM_END = 0.44;
 const ACT2_START = 0.39;
 const ACT2_END = 1.0;
 
-export function ScrollExperience({ onSelectEvent }) {
+export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
   const wrapperRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -467,7 +479,7 @@ export function ScrollExperience({ onSelectEvent }) {
                 key={hs.eventId}
                 type="button"
                 aria-label={`Open ${label} details and registration`}
-                onClick={() => onSelectEvent(ev)}
+                onClick={(e) => onSelectEvent(ev, e.currentTarget)}
                 className="group pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 rounded-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
                 style={{
                   left: `${hs.x}px`,
@@ -530,16 +542,31 @@ export function ScrollExperience({ onSelectEvent }) {
           </p>
         </div>
 
-        {/* Bottom hero scroll cue */}
+        {/* Bottom hero scroll cue + Skip Animation */}
         <div
-          className="pointer-events-none absolute bottom-7 inset-x-0 z-10 px-6 sm:px-14 lg:px-20 flex items-center justify-between text-[11px] uppercase tracking-[0.22em] text-[#d9ceb8]/75"
-          style={{ opacity: uiState.cueOpacity }}
+          className="absolute bottom-7 inset-x-0 z-10 px-6 sm:px-14 lg:px-20 flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-[#d9ceb8]/75"
+          style={{
+            opacity: uiState.cueOpacity,
+            pointerEvents: uiState.cueOpacity > 0.2 ? 'auto' : 'none',
+          }}
         >
-          <span>Scroll to enter</span>
-          <span className="inline-flex items-center gap-2 text-[#ebd096]">
-            <span>Begin</span>
-            <ChevronDown className="w-4 h-4 animate-scroll-cue" />
-          </span>
+          <span className="pointer-events-none hidden sm:inline">Scroll to enter</span>
+          <div className="flex items-center gap-4 ml-auto">
+            {onSkipIntro && (
+              <button
+                type="button"
+                onClick={onSkipIntro}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af6a]/40 bg-[#0a0d0b]/75 backdrop-blur-md hover:bg-[#d4af6a] hover:text-[#0a0d0b] px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#ebd096] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
+              >
+                <FastForward className="w-3 h-3" />
+                <span>Skip Animation</span>
+              </button>
+            )}
+            <span className="pointer-events-none inline-flex items-center gap-2 text-[#ebd096]">
+              <span>Begin</span>
+              <ChevronDown className="w-4 h-4 animate-scroll-cue" />
+            </span>
+          </div>
         </div>
 
         {/* Seamless dark-gold iris bridge connecting opendoor → 8events (face logo only) */}

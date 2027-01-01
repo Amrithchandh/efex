@@ -4,17 +4,24 @@ import { Navbar } from './components/Navbar';
 import { ScrollExperience } from './components/ScrollExperience';
 import { EventsSection } from './components/EventsSection';
 import { ScheduleSection } from './components/ScheduleSection';
+import { PreviousEditionsSection } from './components/PreviousEditionsSection';
+import { KnowTheTeamSection } from './components/KnowTheTeamSection';
 import { MinimalFooter } from './components/MinimalFooter';
 import { EventModal } from './components/EventModal';
+import { CoordinatorModal } from './components/CoordinatorModal';
 import { QuickRegisterModal } from './components/QuickRegisterModal';
 
 export default function App() {
   const lenisRef = useRef(null);
+  const lastTriggerRef = useRef(null);
+
   const [selectedEvent, setSelectedEvent] = useState(null);
+  const [selectedCoordinatorEvent, setSelectedCoordinatorEvent] = useState(null);
   const [quickRegisterOpen, setQuickRegisterOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('experience');
+  const [showSkipIntro, setShowSkipIntro] = useState(true);
 
-  // Initialize Lenis silky smooth scroll
+  // Initialize Lenis smooth scroll
   useEffect(() => {
     const lenis = new Lenis({
       duration: 1.15,
@@ -38,20 +45,20 @@ export default function App() {
     };
   }, []);
 
-  // Pause Lenis scroll while a modal is open
+  // Pause background smooth scroll while any modal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
-    if (selectedEvent || quickRegisterOpen) {
+    if (selectedEvent || selectedCoordinatorEvent || quickRegisterOpen) {
       lenis.stop();
     } else {
       lenis.start();
     }
-  }, [selectedEvent, quickRegisterOpen]);
+  }, [selectedEvent, selectedCoordinatorEvent, quickRegisterOpen]);
 
-  // Track active nav section
+  // Track active nav section & whether Skip Intro should show
   useEffect(() => {
-    const ids = ['experience', 'events', 'schedule'];
+    const ids = ['experience', 'events', 'schedule', 'previous-editions', 'team'];
     const onScroll = () => {
       const y = window.scrollY + window.innerHeight * 0.35;
       let current = 'experience';
@@ -62,6 +69,9 @@ export default function App() {
         }
       }
       setActiveSection(current);
+
+      const eventsEl = document.getElementById('events');
+      setShowSkipIntro(eventsEl ? window.scrollY < eventsEl.offsetTop - 80 : true);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -71,7 +81,7 @@ export default function App() {
   const handleNavigate = useCallback((sectionId) => {
     const target = sectionId === 'experience' ? 0 : document.getElementById(sectionId);
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { duration: 1.2 });
+      lenisRef.current.scrollTo(target, { duration: 1.1 });
     } else if (typeof target === 'number') {
       window.scrollTo({ top: target, behavior: 'smooth' });
     } else if (target) {
@@ -79,22 +89,72 @@ export default function App() {
     }
   }, []);
 
+  const handleSkipIntro = useCallback(() => {
+    const eventsEl = document.getElementById('events');
+    if (!eventsEl) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(eventsEl, { duration: 0.9 });
+    } else {
+      eventsEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  // Return focus cleanly to the exact table trigger that opened a modal
+  const restoreFocus = useCallback(() => {
+    const el = lastTriggerRef.current;
+    if (el && typeof el.focus === 'function') {
+      requestAnimationFrame(() => el.focus({ preventScroll: true }));
+    }
+  }, []);
+
+  const handleOpenEvent = useCallback((ev, triggerEl = null) => {
+    if (triggerEl) lastTriggerRef.current = triggerEl;
+    setSelectedCoordinatorEvent(null);
+    setSelectedEvent(ev);
+  }, []);
+
+  const handleOpenCoordinator = useCallback((ev, triggerEl = null) => {
+    if (triggerEl) lastTriggerRef.current = triggerEl;
+    setSelectedEvent(null);
+    setSelectedCoordinatorEvent(ev);
+  }, []);
+
+  const handleCloseEvent = useCallback(() => {
+    setSelectedEvent(null);
+    restoreFocus();
+  }, [restoreFocus]);
+
+  const handleCloseCoordinator = useCallback(() => {
+    setSelectedCoordinatorEvent(null);
+    restoreFocus();
+  }, [restoreFocus]);
+
   return (
     <div className="min-h-screen bg-[#0a0d0b] text-[#f2eadb] overflow-x-clip">
       <Navbar
         activeSection={activeSection}
+        showSkipIntro={showSkipIntro}
         onNavigate={handleNavigate}
+        onSkipIntro={handleSkipIntro}
         onOpenQuickRegister={() => setQuickRegisterOpen(true)}
       />
 
       <main>
         <ScrollExperience
-          onSelectEvent={setSelectedEvent}
+          onSelectEvent={handleOpenEvent}
+          onSkipIntro={handleSkipIntro}
         />
 
-        <EventsSection onSelectEvent={setSelectedEvent} />
+        <EventsSection
+          onSelectEvent={handleOpenEvent}
+          onSelectCoordinator={handleOpenCoordinator}
+        />
 
-        <ScheduleSection onSelectEvent={setSelectedEvent} />
+        <PreviousEditionsSection onReturnToHall={handleSkipIntro} />
+
+        <KnowTheTeamSection />
+
+        <ScheduleSection onSelectEvent={handleOpenEvent} />
       </main>
 
       <MinimalFooter
@@ -102,15 +162,17 @@ export default function App() {
         onOpenQuickRegister={() => setQuickRegisterOpen(true)}
       />
 
-      <EventModal
-        event={selectedEvent}
-        onClose={() => setSelectedEvent(null)}
+      <EventModal event={selectedEvent} onClose={handleCloseEvent} />
+
+      <CoordinatorModal
+        event={selectedCoordinatorEvent}
+        onClose={handleCloseCoordinator}
       />
 
       <QuickRegisterModal
         open={quickRegisterOpen}
         onClose={() => setQuickRegisterOpen(false)}
-        onSelectEvent={setSelectedEvent}
+        onSelectEvent={handleOpenEvent}
       />
     </div>
   );
