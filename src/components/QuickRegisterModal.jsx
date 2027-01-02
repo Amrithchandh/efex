@@ -36,7 +36,7 @@ export function QuickRegisterModal({ open, onClose, onSelectEvent }) {
       onClick={onClose}
     >
       <div
-        className="animate-modal-in relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#140d0f] text-[#f5ede0] border border-[#d4af6a]/45 shadow-2xl"
+        className="animate-modal-in relative w-full max-w-2xl max-h-[88vh] supports-[height:100dvh]:max-h-[88dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#140d0f] text-[#f5ede0] border border-[#d4af6a]/45 shadow-2xl"
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >

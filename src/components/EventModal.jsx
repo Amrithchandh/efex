@@ -52,7 +52,7 @@ export function EventModal({ event, onClose }) {
       onClick={onClose}
     >
       <div
-        className="animate-modal-in relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#f5ede0] text-[#111512] shadow-2xl border border-[#d4af6a]/70"
+        className="animate-modal-in relative w-full max-w-3xl max-h-[90vh] supports-[height:100dvh]:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#f5ede0] text-[#111512] shadow-2xl border border-[#d4af6a]/70"
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
@@ -102,7 +102,7 @@ export function EventModal({ event, onClose }) {
 
           {/* Poster + Core Info */}
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5">
-            <div className="sm:col-span-5 rounded-xl overflow-hidden border border-[#5a1820]/20 bg-[#140d0f] aspect-[4/5] flex flex-col items-center justify-center text-center p-5">
+            <div className="sm:col-span-5 rounded-xl overflow-hidden border border-[#5a1820]/20 bg-[#140d0f] aspect-[4/3] sm:aspect-[4/5] max-h-60 sm:max-h-none w-full max-w-[260px] sm:max-w-none mx-auto flex flex-col items-center justify-center text-center p-5">
               {event.poster ? (
                 <img
                   src={event.poster}

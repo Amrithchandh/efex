@@ -280,7 +280,7 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = window.innerWidth;
-      const h = window.innerHeight;
+      const h = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       canvas.style.width = `${w}px`;
@@ -293,7 +293,8 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
 
     const readScroll = () => {
       const rect = wrapper.getBoundingClientRect();
-      const scrollable = wrapper.offsetHeight - window.innerHeight;
+      const viewH = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      const scrollable = wrapper.offsetHeight - viewH;
       if (scrollable <= 0) return 0;
       return clamp(-rect.top / scrollable, 0, 1);
     };
@@ -307,6 +308,8 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', resize);
+    window.addEventListener('orientationchange', resize);
+    window.visualViewport?.addEventListener('resize', resize);
 
     let rafId;
     let lastUiCommit = 0;
@@ -322,7 +325,7 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
       const p = smoothPRef.current;
 
       const w = window.innerWidth;
-      const h = window.innerHeight;
+      const h = window.visualViewport ? Math.round(window.visualViewport.height) : window.innerHeight;
       const isAct1 = p < SEAM_PEAK;
 
       let seqKey;
@@ -401,13 +404,13 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
             const fadeOut = track.maxFrame >= 192 ? 1 : clamp((track.maxFrame - frameFloat) / 4, 0, 1);
             const alpha = Math.min(fadeIn, fadeOut) * (1 - seamAlpha * 1.4);
 
-            if (alpha > 0.05 && px + pw / 2 > 0 && px - pw / 2 < w && py + ph / 2 > 0 && py - ph / 2 < h) {
+            if (alpha > 0.05 && px > 24 && px < w - 24 && py > 68 && py < h - 24) {
               hotspots.push({
                 eventId: track.eventId,
                 x: Math.round(px),
                 y: Math.round(py),
-                w: Math.round(pw),
-                h: Math.round(ph),
+                w: Math.round(Math.min(pw, w * 0.42)),
+                h: Math.round(Math.min(ph, h * 0.34)),
                 alpha: Math.min(1, Math.max(0, alpha)),
               });
             }
@@ -432,6 +435,8 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('orientationchange', resize);
+      window.visualViewport?.removeEventListener('resize', resize);
     };
   }, []);
 
@@ -439,11 +444,11 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
     <section
       id="experience"
       ref={wrapperRef}
-      className="relative w-full h-[720vh] bg-[#080b09]"
-      aria-label="EFEX ’27 Scroll Experience"
+      className="relative w-full h-[480vh] sm:h-[600vh] lg:h-[720vh] bg-[#080b09]"
+      aria-label="EFEX 2027 Scroll Experience"
     >
-      {/* Sticky full-viewport stage */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden">
+      {/* Sticky full-viewport stage (dvh avoids mobile address-bar jump) */}
+      <div className="sticky top-0 w-full h-screen supports-[height:100dvh]:h-[100dvh] overflow-hidden">
         <canvas
           ref={canvasRef}
           className="absolute inset-0 w-full h-full block will-change-transform"
@@ -523,46 +528,46 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
 
         {/* Hero Typography */}
         <div
-          className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center px-6 sm:px-14 lg:px-20 max-w-3xl"
+          className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center px-5 sm:px-14 lg:px-20 max-w-3xl"
           style={{
             opacity: uiState.heroOpacity,
             transform: `translate3d(0, ${uiState.heroY}px, 0)`,
           }}
         >
-          <p className="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#d4af6a] font-medium mb-4">
+          <p className="text-[10px] sm:text-xs uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#d4af6a] font-medium mb-3 sm:mb-4">
             {FEST_INFO.name} &nbsp;/&nbsp; {FEST_INFO.edition}
           </p>
-          <h1 className="font-display text-5xl sm:text-7xl lg:text-[90px] font-bold leading-[0.93] tracking-[-0.02em] text-[#f8f2e6] drop-shadow-[0_10px_36px_rgba(0,0,0,0.72)]">
+          <h1 className="font-display text-[42px] sm:text-7xl lg:text-[88px] font-bold leading-[0.94] tracking-[-0.02em] text-[#f8f2e6] drop-shadow-[0_10px_36px_rgba(0,0,0,0.72)]">
             ENTER
             <br />
             THE <span className="italic gold-text-gradient pr-1">HALL.</span>
           </h1>
-          <p className="mt-5 text-sm sm:text-base text-[#e4dac6]/85 max-w-md leading-relaxed">
+          <p className="mt-4 sm:mt-5 text-sm sm:text-base text-[#e4dac6]/85 max-w-xs sm:max-w-md leading-relaxed">
             {FEST_INFO.tagline}
           </p>
         </div>
 
         {/* Bottom hero scroll cue + Skip Animation */}
         <div
-          className="absolute bottom-7 inset-x-0 z-10 px-6 sm:px-14 lg:px-20 flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.22em] text-[#d9ceb8]/75"
+          className="absolute bottom-6 sm:bottom-8 inset-x-0 z-10 px-5 sm:px-14 lg:px-20 flex items-center justify-between gap-3 text-[11px] uppercase tracking-[0.2em] text-[#d9ceb8]/75"
           style={{
             opacity: uiState.cueOpacity,
             pointerEvents: uiState.cueOpacity > 0.2 ? 'auto' : 'none',
           }}
         >
           <span className="pointer-events-none hidden sm:inline">Scroll to enter</span>
-          <div className="flex items-center gap-4 ml-auto">
+          <div className="flex items-center justify-between sm:justify-end gap-3 w-full sm:w-auto">
             {onSkipIntro && (
               <button
                 type="button"
                 onClick={onSkipIntro}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af6a]/40 bg-[#0a0d0b]/75 backdrop-blur-md hover:bg-[#d4af6a] hover:text-[#0a0d0b] px-4 py-1.5 text-[10px] font-semibold tracking-[0.18em] text-[#ebd096] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#d4af6a]/45 bg-[#0a0d0b]/82 backdrop-blur-md hover:bg-[#d4af6a] hover:text-[#0a0d0b] px-4 py-2 text-[10px] font-semibold tracking-[0.16em] text-[#ebd096] transition-colors touch-manipulation focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
               >
                 <FastForward className="w-3 h-3" />
                 <span>Skip Animation</span>
               </button>
             )}
-            <span className="pointer-events-none inline-flex items-center gap-2 text-[#ebd096]">
+            <span className="pointer-events-none inline-flex items-center gap-1.5 text-[#ebd096]">
               <span>Begin</span>
               <ChevronDown className="w-4 h-4 animate-scroll-cue" />
             </span>

@@ -91,19 +91,19 @@ function EventTableCard({ event, onSelectEvent, onSelectCoordinator }) {
             <button
               type="button"
               onClick={(e) => onSelectEvent(event, e.currentTarget)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#d4af6a] hover:bg-[#ebd096] text-[#0a0d0b] px-3 py-2 text-[11px] font-semibold tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
+              className="min-w-0 inline-flex items-center justify-center gap-1 rounded-lg bg-[#d4af6a] hover:bg-[#ebd096] text-[#0a0d0b] px-2.5 py-2.5 text-[11px] font-semibold tracking-wide whitespace-nowrap touch-manipulation transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
             >
-              <span>Event Details</span>
+              <span>Details</span>
               <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={(e) => onSelectCoordinator(event, e.currentTarget)}
-              className="inline-flex items-center justify-center gap-1 rounded-lg bg-[#5a1820]/75 hover:bg-[#73212c] border border-[#d4af6a]/30 text-[#f5ede0] px-3 py-2 text-[11px] font-semibold tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
+              className="min-w-0 inline-flex items-center justify-center gap-1 rounded-lg bg-[#5a1820]/75 hover:bg-[#73212c] border border-[#d4af6a]/30 text-[#f5ede0] px-2.5 py-2.5 text-[11px] font-semibold tracking-wide whitespace-nowrap touch-manipulation transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
             >
               <Phone className="w-3 h-3 shrink-0 text-[#ebd096]" />
-              <span>{coordCount > 1 ? 'Coordinators' : 'Coordinator'}</span>
+              <span>{coordCount > 1 ? 'Contacts' : 'Contact'}</span>
             </button>
           </div>
 
@@ -156,8 +156,8 @@ export function EventsSection({ onSelectEvent, onSelectCoordinator }) {
           </nav>
         </div>
 
-        {/* 8-table responsive grid (4 columns desktop = 2 balanced rows) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 8-table responsive grid: 1 phone, 2 tablet, 3 compact laptop, 4 wide desktop */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {EVENTS.map((ev) => (
             <EventTableCard
               key={ev.id}

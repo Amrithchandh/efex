@@ -34,12 +34,12 @@ export function CoordinatorModal({ event, onClose }) {
       onClick={onClose}
     >
       <div
-        className="animate-modal-in relative w-full max-w-md rounded-2xl bg-[#f5ede0] text-[#111512] border border-[#d4af6a]/70 shadow-2xl overflow-hidden"
+        className="animate-modal-in relative w-full max-w-md max-h-[90vh] supports-[height:100dvh]:max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#f5ede0] text-[#111512] border border-[#d4af6a]/70 shadow-2xl"
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
       >
         {/* Burgundy & gold casino header */}
-        <div className="flex items-start justify-between gap-4 bg-gradient-to-r from-[#2e0f14] via-[#1b0b0e] to-[#121614] text-[#f5ede0] px-6 py-5 border-b border-[#d4af6a]/45">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 bg-gradient-to-r from-[#2e0f14] via-[#1b0b0e] to-[#121614] text-[#f5ede0] px-6 py-5 border-b border-[#d4af6a]/45 rounded-t-2xl">
           <div className="flex items-center gap-3.5 min-w-0">
             <div className="shrink-0 w-10 h-10 rounded-xl bg-[#d4af6a]/15 border border-[#d4af6a]/40 flex items-center justify-center text-[#ebd096]">
               <EventIcon iconKey={event.iconKey} className="w-5 h-5" />
