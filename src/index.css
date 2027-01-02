@@ -123,3 +123,25 @@ html.lenis body {
 .animate-scroll-cue {
   animation: subtlePulse 2.2s ease-in-out infinite;
 }
+
+@keyframes mascotFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-mascot-float {
+  animation: mascotFloat 3.4s ease-in-out infinite;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

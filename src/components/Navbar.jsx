@@ -7,6 +7,7 @@ export function Navbar({
   onNavigate,
   onSkipIntro,
   onOpenQuickRegister,
+  onOpenAssistant,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -68,6 +69,13 @@ export function Navbar({
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={onOpenAssistant}
+            className="px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide text-[#ebd096] hover:bg-[#d4af6a]/20 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
+          >
+            AI Assist
+          </button>
         </nav>
 
         <button
@@ -117,6 +125,16 @@ export function Navbar({
               </button>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              setMobileOpen(false);
+              onOpenAssistant();
+            }}
+            className="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-[#ebd096] bg-[#d4af6a]/10 hover:bg-[#d4af6a]/20 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd096]"
+          >
+            AI Assist
+          </button>
         </nav>
       )}
     </header>

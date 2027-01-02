@@ -169,7 +169,7 @@ const SEAM_END = 0.44;
 const ACT2_START = 0.39;
 const ACT2_END = 1.0;
 
-export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
+export function ScrollExperience({ onSelectEvent, onSkipIntro, onCornerAnchor }) {
   const wrapperRef = useRef(null);
   const canvasRef = useRef(null);
 
@@ -424,6 +424,23 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
           seamAlpha,
           hotspots,
         });
+
+        // Report live pixel coordinate of bottom-right corner mark on desktop walkthrough
+        if (onCornerAnchor) {
+          const wrapperRect = wrapper.getBoundingClientRect();
+          const inWalkthrough = wrapperRect.bottom > h * 0.55;
+          if (inWalkthrough && w >= 640) {
+            const cx = rect.dx + 0.905 * rect.drawW;
+            const cy = rect.dy + 0.83 * rect.drawH;
+            if (cx > w * 0.65 && cx < w - 12 && cy > h * 0.6 && cy < h - 12) {
+              onCornerAnchor({ x: Math.round(cx), y: Math.round(cy) });
+            } else {
+              onCornerAnchor(null);
+            }
+          } else {
+            onCornerAnchor(null);
+          }
+        }
       }
 
       rafId = requestAnimationFrame(tick);
@@ -438,7 +455,7 @@ export function ScrollExperience({ onSelectEvent, onSkipIntro }) {
       window.removeEventListener('orientationchange', resize);
       window.visualViewport?.removeEventListener('resize', resize);
     };
-  }, []);
+  }, [onCornerAnchor]);
 
   return (
     <section

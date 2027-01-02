@@ -10,6 +10,7 @@ import { MinimalFooter } from './components/MinimalFooter';
 import { EventModal } from './components/EventModal';
 import { CoordinatorModal } from './components/CoordinatorModal';
 import { QuickRegisterModal } from './components/QuickRegisterModal';
+import { CasinoAssistant } from './components/CasinoAssistant';
 
 export default function App() {
   const lenisRef = useRef(null);
@@ -18,8 +19,10 @@ export default function App() {
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [selectedCoordinatorEvent, setSelectedCoordinatorEvent] = useState(null);
   const [quickRegisterOpen, setQuickRegisterOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('experience');
   const [showSkipIntro, setShowSkipIntro] = useState(true);
+  const [cornerAnchor, setCornerAnchor] = useState(null);
 
   // Initialize Lenis smooth scroll
   useEffect(() => {
@@ -129,6 +132,16 @@ export default function App() {
     restoreFocus();
   }, [restoreFocus]);
 
+  const handleCornerAnchor = useCallback((pos) => {
+    setCornerAnchor((prev) => {
+      if (!prev && !pos) return prev;
+      if (prev && pos && Math.abs(prev.x - pos.x) <= 2 && Math.abs(prev.y - pos.y) <= 2) {
+        return prev;
+      }
+      return pos;
+    });
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#0a0d0b] text-[#f2eadb] overflow-x-clip">
       <Navbar
@@ -137,12 +150,14 @@ export default function App() {
         onNavigate={handleNavigate}
         onSkipIntro={handleSkipIntro}
         onOpenQuickRegister={() => setQuickRegisterOpen(true)}
+        onOpenAssistant={() => setAssistantOpen(true)}
       />
 
       <main>
         <ScrollExperience
           onSelectEvent={handleOpenEvent}
           onSkipIntro={handleSkipIntro}
+          onCornerAnchor={handleCornerAnchor}
         />
 
         <EventsSection
@@ -172,6 +187,13 @@ export default function App() {
       <QuickRegisterModal
         open={quickRegisterOpen}
         onClose={() => setQuickRegisterOpen(false)}
+        onSelectEvent={handleOpenEvent}
+      />
+
+      <CasinoAssistant
+        open={assistantOpen}
+        setOpen={setAssistantOpen}
+        anchor={cornerAnchor}
         onSelectEvent={handleOpenEvent}
       />
     </div>
